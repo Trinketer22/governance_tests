@@ -97,7 +97,7 @@ int __test_proposal_too_deep() {
     ;; These two val ues 0 means get correct values during test
     int  expire_in   = 0;
     int  ton_amount  = 0;
-    int  depth       = rand(10) + 128;
+    int  depth       = rand(10) + 256;
 
     cell new_val     = begin_cell().store_uint(random(), 256).end_cell();
 
