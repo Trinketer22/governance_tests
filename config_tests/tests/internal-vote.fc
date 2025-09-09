@@ -293,9 +293,9 @@ int __test_vote_round_change_on_vote() {
     ;; Round counter decreased
     throw_unless(705, rounds_left - 1 == prop.at(6));
     ;; Losses counter increased
-    throw_unless(706, losses + 1 == prop.at(7));
+    throw_unless(706, losses + 1 == prop.at(8));
     ;; Wins counter unchanged
-    throw_unless(707, wins == prop.at(8));
+    throw_unless(707, wins == prop.at(7));
 
     return gas_prop + gas_first + gas_second + gas_before + gas_after;
 
@@ -380,9 +380,9 @@ int __test_vote_round_change_on_ticktock() {
     ;; Round counter decreased
     throw_unless(603, rounds_left - 1 == prop.at(6));
     ;; Losses counter increased
-    throw_unless(604, losses + 1 == prop.at(7));
+    throw_unless(604, losses + 1 == prop.at(8));
     ;; Wins counter unchanged
-    throw_unless(605, wins == prop.at(8));
+    throw_unless(605, wins == prop.at(7));
 
     return gas_prop + gas_first + gas_tt + gas_after;
 }
@@ -405,7 +405,7 @@ int __test_vote_too_many_losses() {
         var (gas_vote, _, _)     = vdesc.submit_valid_vote(keys, 400, phash, exp_code);
         var (gas_lookup, stack)  = invoke_method(get_proposal, [phash]);
         tuple prop = stack.first();
-        throw_unless(500, prop.at(7) == loss_count);
+        throw_unless(500, prop.at(8) == loss_count);
         throw_unless(501, prop.at(6) == rounds);
         next_round();
 
@@ -455,7 +455,7 @@ int __test_vote_win_round() {
     ;; weight_left should match
     throw_unless(500, weight_left == prop.at(5));
     ;; Wins counter should increase
-    int wins = prop.at(8);
+    int wins = prop.at(7);
     throw_unless(501, wins == 1);
 
     int exp_code = config_vote::accepted;
@@ -467,7 +467,7 @@ int __test_vote_win_round() {
     ;; weight_left should still decrease
     throw_unless(502, weight_left - wt == prop.at(5));
     ;; Wins should not change
-    throw_unless(503, wins == prop.at(8));
+    throw_unless(503, wins == prop.at(7));
 
     gas_total += gas_after + gas_lookup_after;
 
@@ -494,7 +494,7 @@ int __test_vote_win_round() {
         }
         else {
             throw_unless(505, weight_left == prop.at(5));
-            throw_unless(506, wins + 1 == prop.at(8));
+            throw_unless(506, wins + 1 == prop.at(7));
         }
     }
 
@@ -582,8 +582,8 @@ int __test_vote_too_many_rounds() {
     var (gas_lookup, stack) = invoke_method(get_proposal, [phash]);
 
     tuple prop = stack.first();
-    throw_unless(403, min_wins - 1 == prop.at(8));
-    throw_unless(404, max_losses - 1 == prop.at(7));
+    throw_unless(403, min_wins - 1 == prop.at(7));
+    throw_unless(404, max_losses - 1 == prop.at(8));
     ;; No more rounds left
     throw_unless(405, prop.at(6) == 0);
 
