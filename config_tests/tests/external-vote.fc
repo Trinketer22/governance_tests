@@ -501,7 +501,7 @@ int __test_ext_vote_win_round() {
         }
         else {
             throw_unless(505, weight_left == prop.at(5));
-            throw_unless(506, wins + 1 == prop.at(8));
+            throw_unless(506, wins + 1 == prop.at(7));
         }
     }
 
